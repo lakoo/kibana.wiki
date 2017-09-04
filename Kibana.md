@@ -1,1 +1,69 @@
 Based on kibana 5.5.1, support reversed nested, nested and child aggregation.
+
+Revered nested:
+Check the box.
+Example: under a nested object, bucket field is `tag`.
+```
+        "agg_3": {
+          "reverse_nested": {},
+          "aggs": {
+            "3": {
+              "terms": {
+                "field": "tags",
+                "size": 5,
+                "order": {
+                  "_count": "desc"
+                }
+              }
+            }
+          }
+        }
+```
+
+Child:
+Add/Delete child and specify type name.
+Example: Add child type `answer`
+```
+  "aggs": {
+    "agg_2": {
+      "children": {
+        "type": "answer"
+      },
+      "aggs": {
+        "2": {
+          "terms": {
+            "field": "owner.display_name.keyword",
+            "size": 5,
+            "order": {
+              "_count": "desc"
+            }
+          }
+        }
+      }
+    }
+  }
+```
+
+Nested:
+Set/Increment/Decrement nested level.
+Example: set 1 in nested in a bucket with field `resellers.price`.
+```
+  "aggs": {
+    "agg_2": {
+      "nested": {
+        "path": "resellers"
+      },
+      "aggs": {
+        "2": {
+          "terms": {
+            "field": "resellers.price",
+            "size": 5,
+            "order": {
+              "_count": "desc"
+            }
+          }
+        }
+      }
+    }
+  }
+```
