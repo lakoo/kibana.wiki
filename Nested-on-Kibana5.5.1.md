@@ -4,7 +4,7 @@ Based on kibana 5.5.1, support reversed nested, nested and child aggregation in 
 
 Revered nested: Check the box.
 
-Example: under a nested object, bucket field is `tag`.
+Example: under a nested object, bucket field is `tag`. Request:
 ```
         "agg_3": {
           "reverse_nested": {},
@@ -24,7 +24,7 @@ Example: under a nested object, bucket field is `tag`.
 
 Child: Add/Delete child and specify type name.
 
-Example: add child type `answer`.
+Example: add child type `answer`. Request:
 ```
   "aggs": {
     "agg_2": {
@@ -48,7 +48,7 @@ Example: add child type `answer`.
 
 Nested: Set/Increment/Decrement nested level.
 
-Example: set 1 in nested in a bucket with field `resellers.price`.
+Example: set 1 in nested in a bucket with field `resellers.price`. Request:
 ```
   "aggs": {
     "agg_2": {
