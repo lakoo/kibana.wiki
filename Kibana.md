@@ -1,0 +1,1 @@
+Based on kibana 5.5.1, support reversed nested, nested and child aggregation.
