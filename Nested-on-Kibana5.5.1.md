@@ -1,7 +1,9 @@
-Based on kibana 5.5.1, support reversed nested, nested and child aggregation.
+Based on kibana 5.5.1, support reversed nested, nested and child aggregation in visualize buckets.
 
-Revered nested:
-Check the box.
+[[https://github.com/mckingho/kibana/blob/373c1427f29d59cc24ef95809a27896f43aa8c3a/docs/wiki/nested_ui.png]]
+
+Revered nested: Check the box.
+
 Example: under a nested object, bucket field is `tag`.
 ```
         "agg_3": {
@@ -20,9 +22,9 @@ Example: under a nested object, bucket field is `tag`.
         }
 ```
 
-Child:
-Add/Delete child and specify type name.
-Example: Add child type `answer`
+Child: Add/Delete child and specify type name.
+
+Example: add child type `answer`.
 ```
   "aggs": {
     "agg_2": {
@@ -44,8 +46,8 @@ Example: Add child type `answer`
   }
 ```
 
-Nested:
-Set/Increment/Decrement nested level.
+Nested: Set/Increment/Decrement nested level.
+
 Example: set 1 in nested in a bucket with field `resellers.price`.
 ```
   "aggs": {
